@@ -180,7 +180,7 @@ const services: Service[] = [
     items: [
       {
         name: "Leitura completa do mês",
-        price: "R$ 75,00",
+        price: "R$ 85,00",
       },
     ],
   },

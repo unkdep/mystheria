@@ -103,12 +103,12 @@ svg {
   background-size: 920px 920px;
   background-position: center top;
 
-  opacity: 0.32;
+  opacity: 0.46;
 
   filter:
-    blur(0.55px)
-    contrast(0.82)
-    brightness(0.76);
+    blur(0.3px)
+    contrast(0.92)
+    brightness(0.88);
 
   transform: scale(1.015);
 }
@@ -125,8 +125,8 @@ svg {
 
   background:
     linear-gradient(
-      rgba(12, 6, 11, 0.48),
-      rgba(12, 6, 11, 0.57)
+      rgba(12, 6, 11, 0.32),
+      rgba(12, 6, 11, 0.40)
     ),
     radial-gradient(
       circle at 80% 10%,
@@ -1566,96 +1566,38 @@ svg {
   backdrop-filter: blur(8px);
 }
 
-.portfolio-accent {
-  min-height: 315px;
-
-  padding: 35px;
+.portfolio-art {
+  min-height: 330px;
 
   display: flex;
-  align-items: flex-end;
-
-  gap: 20px;
-
-  border:
-    1px solid
-    var(--border-strong);
-
-  background:
-    linear-gradient(
-      150deg,
-      rgba(112, 80, 111, 0.25),
-      rgba(27, 13, 25, 0.38)
-    );
+  align-items: center;
+  justify-content: center;
 
   position: relative;
-
-  overflow: hidden;
 }
 
-.portfolio-accent::before {
-  content: "";
+.portfolio-cards-image {
+  width: min(100%, 410px);
+  height: auto;
 
-  position: absolute;
+  object-fit: contain;
 
-  width: 160px;
-  height: 160%;
+  filter:
+    drop-shadow(0 24px 34px rgba(0, 0, 0, 0.22));
 
-  top: -30%;
-  right: 12%;
-
-  transform: rotate(24deg);
-
-  background:
-    linear-gradient(
-      transparent,
-      rgba(195, 166, 196, 0.08),
-      transparent
-    );
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.5s ease;
 }
 
-.portfolio-accent > span {
-  color: var(--gold);
+.portfolio-art:hover .portfolio-cards-image {
+  transform:
+    translateY(-8px)
+    rotate(-1.5deg)
+    scale(1.025);
 
-  font-family:
-    "Cormorant Garamond",
-    serif;
-
-  font-size: 130px;
-
-  line-height: 0.7;
-
-  opacity: 0.84;
-}
-
-.portfolio-accent > div {
-  display: flex;
-  flex-direction: column;
-
-  position: relative;
-
-  z-index: 2;
-}
-
-.portfolio-accent small {
-  color: var(--muted);
-
-  font-size: 7px;
-
-  letter-spacing: 0.22em;
-}
-
-.portfolio-accent strong {
-  margin-top: 5px;
-
-  color: var(--purple-pale);
-
-  font-family:
-    "Cormorant Garamond",
-    serif;
-
-  font-size: 23px;
-
-  font-weight: 500;
+  filter:
+    drop-shadow(0 32px 45px rgba(0, 0, 0, 0.30));
 }
 
 .portfolio-copy {
@@ -2054,8 +1996,14 @@ svg {
     padding: 60px;
   }
 
-  .portfolio-accent {
+  .portfolio-art {
     max-width: 650px;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .portfolio-cards-image {
+    width: min(100%, 390px);
   }
 }
 
@@ -2437,24 +2385,16 @@ svg {
 
     gap: 36px;
   }
-
-  .portfolio-accent {
+  .portfolio-art {
     width: 100%;
-
-    min-height: 150px;
-
-    padding: 22px;
-
-    align-items: flex-end;
+    min-height: auto;
+    justify-content: center;
   }
 
-  .portfolio-accent > span {
-    font-size: 84px;
+  .portfolio-cards-image {
+    width: min(78vw, 330px);
   }
 
-  .portfolio-accent strong {
-    font-size: 20px;
-  }
 
   .portfolio-copy h2 {
     font-size: 49px;
